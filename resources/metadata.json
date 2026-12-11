@@ -10,7 +10,7 @@
     "unlock-dialog"
   ],
   "version": 99,
-  "version-name": "18.0",
+  "version-name": "18.1",
   "url": "https://github.com/Construct-Linux/tilingshell",
   "settings-schema": "org.gnome.shell.extensions.tilingshell",
   "gettext-domain": "tilingshell"

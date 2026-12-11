@@ -358,6 +358,7 @@ export default class TilingShellExtension extends Extension {
         if (
             !focus_window ||
             !focus_window.has_focus() ||
+            focus_window.windowType !== Meta.WindowType.NORMAL ||
             (focus_window.get_wm_class() &&
                 focus_window.get_wm_class() === 'gjs') ||
             focus_window.is_fullscreen()
@@ -626,10 +627,6 @@ export default class TilingShellExtension extends Extension {
         this._indicator?.destroy();
         this._indicator = null;
 
-        // destroy tiling managers
-        this._tilingManagers.forEach((tm) => tm.destroy());
-        this._tilingManagers = [];
-
         this._resizingManager?.destroy();
         this._resizingManager = null;
 
@@ -650,6 +647,8 @@ export default class TilingShellExtension extends Extension {
         SettingsOverride.destroy();
 
         // destroy state and settings
+        this._tilingManagers.forEach((tm) => tm.destroy());
+        this._tilingManagers = [];
         GlobalState.destroy();
         Settings.destroy();
         TilingShellWindowManager.destroy();
