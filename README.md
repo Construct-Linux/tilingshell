@@ -11,16 +11,13 @@ for shells 42-44 and every branch for shells older than 51 are removed, and
 
 ## Changes from upstream
 
-Based on upstream's `v18.0` branch at `832aac5a` (18.0 release candidate, which
-added GNOME 51).
+Based on upstream's `v18.1` branch (the 18.1 release).
 
 Fixes, each worth sending upstream:
 
 - `tilingManager: take the seat from the stage's backend`:
   `Clutter.get_default_backend()` is gone in mutter 51; a tablet pen over the
   stage threw on every motion event.
-- `fix: destroy the tiling managers in disable()`: they outlived every screen
-  lock since #560 (upstream #559).
 - `fix: give a restored window back its tile`: a window unmaximized back into
   its tile is tiled again (upstream #372).
 - `signals: keep every connection instead of one per signal name`: each window
